@@ -1,13 +1,13 @@
 # Security policy
 
-BLC is a read-only analysis tool. Its security posture is part of the product:
+LLA is a read-only analysis tool. Its security posture is part of the product:
 
 - **No writes to targets.** Targets are read (hash + bounded parse). The only writes are
   to the user-specified `--jsonl` benchmark output, the generated fixtures/skill,
-  `out/recovery/` slices produced by `blc recover`, and `out/unsealed/` derived fixtures
-  produced by `blc unseal` (new files; the original artifact is never modified and is
+  `out/recovery/` slices produced by `lla recover`, and `out/unsealed/` derived fixtures
+  produced by `lla unseal` (new files; the original artifact is never modified and is
   re-hashed before every operation).
-- **Unseal is static and self-sourced.** `blc unseal` never executes the sealed binary
+- **Unseal is static and self-sourced.** `lla unseal` never executes the sealed binary
   as a whole and never patches it: containers are located structurally, decrypt keys and
   declared digests are harvested from loader text embedded in the artifact itself (no
   external key source, capped candidates), and a plaintext is accepted only on a
@@ -20,14 +20,14 @@ BLC is a read-only analysis tool. Its security posture is part of the product:
   sandbox oracle instead. Derived fixtures are host-registered under `out/unsealed/`
   with a plan-bound manifest entry and flow through the same scope/pin/sandbox gates as
   any fixture.
-- **Recovery is differential and bounded.** `blc recover` evaluates candidate deletions
-  only inside the same permission-model sandbox worker as `blc test` (per-file read
+- **Recovery is differential and bounded.** `lla recover` evaluates candidate deletions
+  only inside the same permission-model sandbox worker as `lla test` (per-file read
   grants, vm timeout, wall budget). Nothing from the artifact executes on the host.
 - **No code execution from inspected files.** Adapters never import, `eval`, or execute
-  inspected source. `blc test` executes only manifest-registered fixture entrypoints with
+  inspected source. `lla test` executes only manifest-registered fixture entrypoints with
   a hash pin, inside `node --permission` with per-file read grants and a vm timeout.
 - **Sandbox absence fails closed.** If the child sandbox cannot start, tests return
-  `SANDBOX_UNAVAILABLE` and nothing runs on the host. `BLC_SANDBOX=off` disables testing
+  `SANDBOX_UNAVAILABLE` and nothing runs on the host. `LLA_SANDBOX=off` disables testing
   entirely.
 - **Scope enforcement before reads.** realpath containment, disabled-scope refusal,
   placeholder rejection, optional target allowlists, and hash re-verification

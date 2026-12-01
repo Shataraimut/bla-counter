@@ -38,7 +38,7 @@ async function runOneLoader(
   blobs: { name: string; bytes: Buffer }[],
   timeoutMs: number,
 ): Promise<{ status: LoaderEvalOutcome["status"]; calls: RawDecipherCall[]; detail?: string }> {
-  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-loader-"));
+  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-loader-"));
   try {
     const requestPath = path.join(dir, "request.json");
     await fsp.writeFile(

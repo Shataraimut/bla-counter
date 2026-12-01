@@ -1,4 +1,4 @@
-# Threat model — BLA-Counter
+# Threat model — LLA
 
 Version 1.0, 2026-12-01. Scope: the offline MVP as implemented in this repository.
 
@@ -49,9 +49,9 @@ Fixture execution is limited to manifest-registered, generator-produced files. T
 Residual risks, stated plainly:
 
 - `node:vm` is not a hardened security boundary against adversarial bytecode. It is sufficient for generator-produced fixtures; it is **not** suited to executing arbitrary third-party artifacts, which this tool never does.
-- The Node permission model does not block outbound sockets. The vm context exposes no network primitives and fixtures are first-party generated, but if a future adapter needs stronger isolation, run the worker in a VM/container. Until proven, `blc_doctor` reports the weaker native sandbox explicitly.
+- The Node permission model does not block outbound sockets. The vm context exposes no network primitives and fixtures are first-party generated, but if a future adapter needs stronger isolation, run the worker in a VM/container. Until proven, `lla_doctor` reports the weaker native sandbox explicitly.
 - Windows: `--permission` behavior is tested on Node 24.18.0 only; other platforms are untested and reported so.
 
 ## Out of scope (explicit)
 
-License bypass, secret extraction, anti-tamper removal, production debugger evasion, arbitrary command execution, remote scanning, modification of protected artifacts, guaranteed deobfuscation or source reconstruction. BLC counters analysis failure modes on authorized targets; it does not defeat access controls.
+License bypass, secret extraction, anti-tamper removal, production debugger evasion, arbitrary command execution, remote scanning, modification of protected artifacts, guaranteed deobfuscation or source reconstruction. LLA counters analysis failure modes on authorized targets; it does not defeat access controls.

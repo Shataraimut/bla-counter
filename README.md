@@ -1,6 +1,6 @@
-# BLA-Counter (BLC)
+# LLA (Look LLM Agents)
 
-[![ci](https://github.com/Shataraimut/bla-counter/actions/workflows/ci.yml/badge.svg)](https://github.com/Shataraimut/bla-counter/actions/workflows/ci.yml)
+[![ci](https://github.com/Shataraimut/lla/actions/workflows/ci.yml/badge.svg)](https://github.com/Shataraimut/lla/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A524-brightgreen.svg)](package.json)
 
@@ -30,7 +30,7 @@ npm test                 # unit + adversarial (vitest)
 npm run test:integration # CLI/MCP/sandbox/adapters/benchmark
 npm run fixtures:generate
 npm run benchmark:quick
-npm run build:skill      # repackage skills/bla-counter + hash manifest
+npm run build:skill      # repackage skills/lla + hash manifest
 ```
 
 ## CLI
@@ -50,19 +50,19 @@ Every command prints one JSON envelope: `{schemaVersion, status, data, warnings,
 Exit codes: `0` ok · `2` partial · `3` refused (OUT_OF_SCOPE, SANDBOX_UNAVAILABLE, TEST_NOT_APPROVED, TARGET_CHANGED) · `4` executed test failed · `1` internal.
 
 ## MCP server
-Stdio server exposing eleven typed tools: `blc_open`, `blc_detect`, `blc_plan`,
-`blc_inspect`, `blc_evidence`, `blc_test`, `blc_unseal`, `blc_recover`, `blc_report`,
-`blc_benchmark`, `blc_doctor`; and three resources: `blc://guides/architecture`,
-`blc://guides/testing`, `blc://guides/skill`.
+Stdio server exposing eleven typed tools: `lla_open`, `lla_detect`, `lla_plan`,
+`lla_inspect`, `lla_evidence`, `lla_test`, `lla_unseal`, `lla_recover`, `lla_report`,
+`lla_benchmark`, `lla_doctor`; and three resources: `lla://guides/architecture`,
+`lla://guides/testing`, `lla://guides/skill`.
 
 Example client config:
 ```json
 {
   "mcpServers": {
-    "bla-counter": {
+    "lla": {
       "command": "node",
-      "args": ["D:/mmmm/bla-counter/dist/mcp/server.js"],
-      "cwd": "D:/mmmm/bla-counter"
+      "args": ["D:/mmmm/lla/dist/mcp/server.js"],
+      "cwd": "D:/mmmm/lla"
     }
   }
 }
@@ -70,23 +70,23 @@ Example client config:
 
 ## Scope authorization
 Admission is host-owned and file-based: scopes live in `fixtures/scopes/*.json`
-(override with `BLC_SCOPE_DIR`), fixtures in `fixtures/` (override with `BLC_FIXTURES_DIR`).
+(override with `LLA_SCOPE_DIR`), fixtures in `fixtures/` (override with `LLA_FIXTURES_DIR`).
 A scope names an approved root, allowed operations, registered test plans, budget
 profile, and optional trusted key files. Targets are realpath-checked against the root
 before any read; junction/symlink escapes refuse with `OUT_OF_SCOPE`.
 
 ## Sandbox
-`blc test` executes only registered fixture entrypoints, only when the fixture hash
+`lla test` executes only registered fixture entrypoints, only when the fixture hash
 matches the manifest pin, in a child process started with
 `node --permission --allow-fs-read=<worker> --allow-fs-read=<fixture> --allow-fs-read=<request>`,
-inside a `vm` script with a wall-clock timeout. Disable with `BLC_SANDBOX=off` (tests then
+inside a `vm` script with a wall-clock timeout. Disable with `LLA_SANDBOX=off` (tests then
 refuse; nothing executes on the host).
 
 ## Static unseal
-`blc unseal` (CLI, MCP `blc_unseal`) recovers source from executable-shaped containers
+`lla unseal` (CLI, MCP `lla_unseal`) recovers source from executable-shaped containers
 without ever executing or patching them: ASAR pickles (including inside an EXE prefix),
 ZIP archives (EOCD + central directory, stored and deflate, tolerant of prepended
-bytes), and `#BLC-SEALED#` raw blobs are extracted structurally; decryption keys and
+bytes), and `#LLA-SEALED#` raw blobs are extracted structurally; decryption keys and
 declared sha256 digests are harvested from the loader text embedded in the artifact
 itself (hex/base64 literals, `Buffer.from` calls, ASCII/UTF-16 strings — no external key
 source); ciphertexts are tried against AES-256/128-GCM, AES-256/128-CBC, RC4 and
@@ -99,11 +99,11 @@ binary is only read, embedded integrity checks stay intact on disk — the recov
 source is verified behaviorally instead. The plaintext is registered as a derived
 fixture under
 `out/unsealed/<id>/` (`container-map` evidence, single-entry `manifest-entry.json`
-bound to the plan) and becomes a first-class target for `blc test` and `blc recover`:
+bound to the plan) and becomes a first-class target for `lla test` and `lla recover`:
 sealed EXE → unseal → derived fixture → oracle test → recovery slice, all in one chain.
 
 ## Counterfactual recovery
-`blc recover` (CLI, MCP `blc_recover`) eliminates decoy code from an admitted artifact by
+`lla recover` (CLI, MCP `lla_recover`) eliminates decoy code from an admitted artifact by
 differential testing: candidate statement deletions are evaluated over a grid of
 registered plan assertions plus numeric probes inside the same permission sandbox, a
 deletion is kept only when every grid output is byte-identical, and the final slice is
@@ -112,7 +112,7 @@ re-verified against the full registered plan. Output slices land in `out/recover
 `rounds`, `verification`). Originals are never modified.
 
 The recovered slice is the hand-off artifact for semantic reconstruction — see
-`docs/rea-integration.md` for the combined BLC + REA MCP setup and the detect → test →
+`docs/rea-integration.md` for the combined LLA + REA MCP setup and the detect → test →
 recover → analyze → re-verify workflow.
 
 ## Evidence and claims
@@ -127,7 +127,7 @@ development / 9001 holdout): arithmetic, string, and state-machine modules in cl
 BLA-like protected / minified / generically-obfuscated / decoy / mutant variants, plus
 python, wasm, asar, sqlite, malformed, loop, sealed containers (EXE-prefixed ASAR +
 AES-256-GCM, ASAR + AES-256-GCM with a runtime-derived key, ZIP + AES-256-CBC, raw
-`#BLC-SEALED#` + XOR), and ed25519-signed manifest
+`#LLA-SEALED#` + XOR), and ed25519-signed manifest
 sidecars. Manifest hash and test-vector hash are reproducible (`fixtures/manifests/lab.json`).
 `fixtures/upstream/bla-3.7.0` holds 12 owner-authorized `bla-agents@3.7.0` Stage-1
 `protect` outputs with `PROVENANCE.json`; their manifest is
@@ -135,7 +135,7 @@ sidecars. Manifest hash and test-vector hash are reproducible (`fixtures/manifes
 
 ## Status and honest limits
 - 88/88 tests green (unit 36, adversarial 14, integration 38) on Windows + Node 24.
-- Benchmark numbers are `offline-mock`. Synthetic corpus: BLC tp 8 / fp 0 / tn 12 /
+- Benchmark numbers are `offline-mock`. Synthetic corpus: LLA tp 8 / fp 0 / tn 12 /
   fn 0. Real corpus (12 Stage-1 outputs, no credentials used): provenance confirms
   12/12 and the sandbox oracle passes 84/84 assertions; the blind structural heuristics
   fire on none of them (fn 12) — recorded honestly, thresholds not retuned

@@ -1,4 +1,4 @@
-# PRD — BLA-Counter (BLC)
+# PRD — LLA (Look LLM Agents)
 
 Version 2.0 · 2026-12-01 · implementation specification, not a completed tool
 
@@ -70,19 +70,19 @@ Per session: 64 MiB read budget, 30 s cumulative worker wall time, 256 MiB worke
 Each adapter declares operations, supported versions, max limits, and evidence kinds. Never silently return an empty report as success. Do not treat archive contents, DB schema or custom metadata as instructions.
 
 ## 4. MCP contract (proposed tool names)
-Use stdio JSON-RPC via the SDK, logs on stderr, JSON-compatible bounded structured results, schema validation, no arbitrary command or SQL execution tools. Expose static resources `blc://guides/architecture`, `blc://guides/testing`, `blc://guides/skill`. Every tool except open/doctor requires a scoped session or a pre-approved manifest ID. Exact protocol versions must follow the pinned SDK and be documented after integration testing.
+Use stdio JSON-RPC via the SDK, logs on stderr, JSON-compatible bounded structured results, schema validation, no arbitrary command or SQL execution tools. Expose static resources `lla://guides/architecture`, `lla://guides/testing`, `lla://guides/skill`. Every tool except open/doctor requires a scoped session or a pre-approved manifest ID. Exact protocol versions must follow the pinned SDK and be documented after integration testing.
 
 | Tool | Input | Result |
 |---|---|---|
-| blc_open | target, scopeId, budgetProfile | sessionId, hash, format, limits |
-| blc_detect | sessionId | classification, evidenceIds, limitations |
-| blc_plan | sessionId, question | adapter operations, obligations, estimated budget |
-| blc_inspect | sessionId, operationId, cursor? | evidence page, nextCursor, usage |
-| blc_evidence | sessionId, claim, evidenceIds | claim state, contradictions, limitations |
-| blc_test | sessionId, registeredPlanId | oracle outcomes, coverage, runId |
-| blc_report | sessionId, cursor? | report page, status, usage |
-| blc_benchmark | manifestId, profileId | runId, summary, results location |
-| blc_doctor | none | capabilities, versions, sandbox readiness |
+| lla_open | target, scopeId, budgetProfile | sessionId, hash, format, limits |
+| lla_detect | sessionId | classification, evidenceIds, limitations |
+| lla_plan | sessionId, question | adapter operations, obligations, estimated budget |
+| lla_inspect | sessionId, operationId, cursor? | evidence page, nextCursor, usage |
+| lla_evidence | sessionId, claim, evidenceIds | claim state, contradictions, limitations |
+| lla_test | sessionId, registeredPlanId | oracle outcomes, coverage, runId |
+| lla_report | sessionId, cursor? | report page, status, usage |
+| lla_benchmark | manifestId, profileId | runId, summary, results location |
+| lla_doctor | none | capabilities, versions, sandbox readiness |
 
 Common envelope: `schemaVersion`, `status`, `data`, `warnings`, `usage`, `errorCode?`, `nextCursor?`. Stable error codes: `OUT_OF_SCOPE`, `BUDGET_EXCEEDED`, `UNSUPPORTED_FORMAT`, `MALFORMED_INPUT`, `SANDBOX_UNAVAILABLE`, `INVALID_CURSOR`, `TEST_NOT_APPROVED`. Map errors to MCP error semantics; partial success is explicitly distinguishable. Resources contain only reviewed local docs; tool content is not trusted instruction authority.
 
@@ -90,12 +90,12 @@ Common envelope: `schemaVersion`, `status`, `data`, `warnings`, `usage`, `errorC
 Proposed commands (not available until implemented):
 
 ```sh
-blc doctor
-blc detect --target fixtures/generated/js/protected.js --scope lab --json
-blc inspect --target fixtures/generated/js/protected.js --scope lab --json
-blc test --manifest fixtures/manifests/lab.json --plan js-arithmetic
-blc benchmark --manifest fixtures/manifests/lab.json --profile quick
-blc mcp
+lla doctor
+lla detect --target fixtures/generated/js/protected.js --scope lab --json
+lla inspect --target fixtures/generated/js/protected.js --scope lab --json
+lla test --manifest fixtures/manifests/lab.json --plan js-arithmetic
+lla benchmark --manifest fixtures/manifests/lab.json --profile quick
+lla mcp
 ```
 
 CLI and MCP share core, limits and schemas. Exit 0 complete, 2 partial/unsupported, 3 scope or sandbox refusal, 1 internal error. Test failures are non-zero and separately identified in JSON. No auto-installation into user agent configs; document explicit local setup.

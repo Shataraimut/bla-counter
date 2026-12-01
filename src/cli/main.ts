@@ -23,15 +23,15 @@ function emit(env: Envelope<unknown>): void {
 
 function usage(): string {
   return `usage:
-  blc doctor
-  blc detect   <scopeId> <target>
-  blc inspect  <scopeId> <target>
-  blc test     <scopeId> <target> <planId>
-  blc unseal   <scopeId> <target> <planId>
-  blc recover  <scopeId> <target> <planId>
-  blc report   <scopeId> <target>
-  blc benchmark [--manifest <path>] [--jsonl <path>]
-  blc mcp
+  lla doctor
+  lla detect   <scopeId> <target>
+  lla inspect  <scopeId> <target>
+  lla test     <scopeId> <target> <planId>
+  lla unseal   <scopeId> <target> <planId>
+  lla recover  <scopeId> <target> <planId>
+  lla report   <scopeId> <target>
+  lla benchmark [--manifest <path>] [--jsonl <path>]
+  lla mcp
 `;
 }
 
@@ -164,6 +164,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  process.stderr.write(`blc failed: ${err instanceof Error ? err.stack ?? err.message : String(err)}\n`);
+  process.stderr.write(`lla failed: ${err instanceof Error ? err.stack ?? err.message : String(err)}\n`);
   process.exitCode = EXIT_INTERNAL;
 });

@@ -1,17 +1,17 @@
 {
-  "name": "bla-counter",
-  "version": "0.3.0",
-  "description": "BLC — local-first, evidence-backed analysis companion for owner-authorized software protected by adversarial analysis techniques (BLA-style).",
+  "name": "lla",
+  "version": "0.4.0",
+  "description": "LLA — local-first, evidence-backed analysis companion for owner-authorized software protected by adversarial analysis techniques (BLA-style).",
   "license": "MIT",
   "author": "ShangXd",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shataraimut/bla-counter.git"
+    "url": "git+https://github.com/Shataraimut/lla.git"
   },
-  "homepage": "https://github.com/Shataraimut/bla-counter#readme",
+  "homepage": "https://github.com/Shataraimut/lla#readme",
   "bugs": {
-    "url": "https://github.com/Shataraimut/bla-counter/issues"
+    "url": "https://github.com/Shataraimut/lla/issues"
   },
   "keywords": [
     "security",
@@ -29,7 +29,7 @@
     "node": ">=24.0.0"
   },
   "bin": {
-    "blc": "dist/cli/main.js"
+    "lla": "dist/cli/main.js"
   },
   "files": [
     "dist",

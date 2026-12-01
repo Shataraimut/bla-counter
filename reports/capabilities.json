@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "toolVersion": "0.3.0",
-  "generatedAt": "2026-12-01",
+  "toolVersion": "0.4.0",
+  "generatedAt": "2026-12-02",
   "note": "States reflect what was executed and tested on this host: synthetic fixtures plus 12 owner-authorized bla-agents 3.7.0 Stage-1 artifacts; sealed-container and loader-eval chains tested on generated containers (A15).",
   "formats": {
     "javascript": {
@@ -26,7 +26,7 @@
       "status": "partial",
       "operations": ["asar.inventory", "integrity.audit", "unseal.static"],
       "testedBy": ["A12 adapters (valid + malformed)", "A15 sealed container chain"],
-      "limitations": ["Header inventory is bounded; extraction happens only inside blc_unseal (static, plan-bound)."]
+      "limitations": ["Header inventory is bounded; extraction happens only inside lla_unseal (static, plan-bound)."]
     },
     "sqlite": {
       "status": "partial",

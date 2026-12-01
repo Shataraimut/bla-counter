@@ -1,11 +1,11 @@
 // Assemble the portable skill directory: canonical docs copied from the repository
-// root into skills/bla-counter/references with a hash manifest for consistency tests.
+// root into skills/lla/references with a hash manifest for consistency tests.
 import { promises as fsp } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
-const SKILL_DIR = path.join(ROOT, "skills", "bla-counter");
+const SKILL_DIR = path.join(ROOT, "skills", "lla");
 
 const COPIES = [
   ["SKILL.md", "SKILL.md"],
@@ -31,13 +31,13 @@ async function main() {
   }
   const manifest = {
     schemaVersion: "1.0",
-    package: "bla-counter-skill",
+    package: "lla-skill",
     generatorVersion: "0.1.0",
     generatedFrom: "canonical repository documents",
     files,
   };
   await fsp.writeFile(path.join(SKILL_DIR, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-  process.stdout.write(`skill packaged: ${Object.keys(files).length} files under skills/bla-counter\n`);
+  process.stdout.write(`skill packaged: ${Object.keys(files).length} files under skills/lla\n`);
 }
 
 main().catch((err) => {

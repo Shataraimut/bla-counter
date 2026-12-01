@@ -23,7 +23,7 @@ interface RawWorkerResult {
 }
 
 async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
-  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-worker-"));
+  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-worker-"));
   try {
     return await fn(dir);
   } finally {

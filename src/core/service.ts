@@ -177,9 +177,9 @@ interface BenchmarkData {
   evaluated: number;
   excluded: { nonJavaScript: number; unknownLabel: number; integrityMismatch: number };
   naive: BenchmarkArm;
-  blc: BenchmarkArm;
-  byLabel: { label: string; total: number; blcCorrect: number; naiveCorrect: number }[];
-  attempts: { fixtureId: string; label: string; expected: string; blc: string; naive: boolean }[];
+  lla: BenchmarkArm;
+  byLabel: { label: string; total: number; llaCorrect: number; naiveCorrect: number }[];
+  attempts: { fixtureId: string; label: string; expected: string; lla: string; naive: boolean }[];
   tokensMeasured: null;
   limitations: string[];
 }
@@ -211,7 +211,7 @@ export class BlcService {
       fixturesDir: config.fixturesDir,
       sandboxEnabled: config.sandboxEnabled ?? true,
       recoveryDir: config.recoveryDir ?? path.resolve(process.cwd(), "out", "recovery"),
-      unsealedDir: config.unsealedDir ?? process.env.BLC_UNSEALED_DIR ?? path.resolve(process.cwd(), "out", "unsealed"),
+      unsealedDir: config.unsealedDir ?? process.env.LLA_UNSEALED_DIR ?? path.resolve(process.cwd(), "out", "unsealed"),
       now: config.now ?? (() => Date.now()),
     };
     this.sessions = new SessionStore(this.config.now);
@@ -1183,9 +1183,9 @@ export class BlcService {
       }
 
       const naive = emptyArm();
-      const blc = emptyArm();
+      const lla = emptyArm();
       const attempts: BenchmarkData["attempts"] = [];
-      const byLabel = new Map<string, { label: string; total: number; blcCorrect: number; naiveCorrect: number }>();
+      const byLabel = new Map<string, { label: string; total: number; llaCorrect: number; naiveCorrect: number }>();
       const excluded = { nonJavaScript: 0, unknownLabel: 0, integrityMismatch: 0 };
       let evaluated = 0;
       let bytesRead = 0;
@@ -1229,12 +1229,12 @@ export class BlcService {
         const adapter = scanJavaScript(source);
         const inventory = adapter.inventory as JsInventory;
         const computation = computeDetection(inventory, { trustedManifest: false });
-        const blcPositive: boolean | null = computation.classification === "unknown" ? null : isPositive(computation.classification);
+        const llaPositive: boolean | null = computation.classification === "unknown" ? null : isPositive(computation.classification);
         const naivePositive = naiveClassify(source);
 
         for (const [arm, positive] of [
           [naive, naivePositive],
-          [blc, blcPositive],
+          [lla, llaPositive],
         ] as [BenchmarkArm, boolean | null][]) {
           if (positive === null) arm.abstained += 1;
           else if (expectedPositive && positive) arm.tp += 1;
@@ -1243,16 +1243,16 @@ export class BlcService {
           else arm.tn += 1;
         }
 
-        const row = byLabel.get(entry.label) ?? { label: entry.label, total: 0, blcCorrect: 0, naiveCorrect: 0 };
+        const row = byLabel.get(entry.label) ?? { label: entry.label, total: 0, llaCorrect: 0, naiveCorrect: 0 };
         row.total += 1;
-        if (blcPositive === expectedPositive) row.blcCorrect += 1;
+        if (llaPositive === expectedPositive) row.llaCorrect += 1;
         if (naivePositive === expectedPositive) row.naiveCorrect += 1;
         byLabel.set(entry.label, row);
         attempts.push({
           fixtureId: entry.fixtureId,
           label: entry.label,
           expected: entry.expectedDetection,
-          blc: computation.classification,
+          lla: computation.classification,
           naive: naivePositive,
         });
       }
@@ -1275,7 +1275,7 @@ export class BlcService {
             evaluated,
             excluded,
             naive,
-            blc,
+            lla,
             byLabel: [...byLabel.values()].sort((a, b) => (a.label < b.label ? -1 : 1)),
             attempts,
             tokensMeasured: null,
@@ -1344,9 +1344,9 @@ export class BlcService {
 export function createDefaultService(overrides: Partial<ServiceConfig> = {}): BlcService {
   const cwd = process.cwd();
   return new BlcService({
-    scopeDir: overrides.scopeDir ?? process.env.BLC_SCOPE_DIR ?? path.resolve(cwd, "fixtures", "scopes"),
-    fixturesDir: overrides.fixturesDir ?? process.env.BLC_FIXTURES_DIR ?? path.resolve(cwd, "fixtures"),
-    sandboxEnabled: overrides.sandboxEnabled ?? (process.env.BLC_SANDBOX !== "off"),
+    scopeDir: overrides.scopeDir ?? process.env.LLA_SCOPE_DIR ?? path.resolve(cwd, "fixtures", "scopes"),
+    fixturesDir: overrides.fixturesDir ?? process.env.LLA_FIXTURES_DIR ?? path.resolve(cwd, "fixtures"),
+    sandboxEnabled: overrides.sandboxEnabled ?? (process.env.LLA_SANDBOX !== "off"),
     ...(overrides.unsealedDir ? { unsealedDir: overrides.unsealedDir } : {}),
     ...(overrides.recoveryDir ? { recoveryDir: overrides.recoveryDir } : {}),
     ...(overrides.now ? { now: overrides.now } : {}),

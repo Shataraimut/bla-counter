@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "package": "lla-skill",
+  "generatorVersion": "0.1.0",
+  "generatedFrom": "canonical repository documents",
+  "files": {
+    "SKILL.md": {
+      "sha256": "3d0e3b9ee26f12223bd70e3d8a419644f7120d713042e652de06642d3341a8df",
+      "bytes": 7024
+    },
+    "references/BLA-ARCHITECTURE.md": {
+      "sha256": "4cd44c308adedb4264749c2f863d3cfa0eed57aa3077282918a524f1a2240701",
+      "bytes": 5903
+    },
+    "references/TESTING.md": {
+      "sha256": "d40538080815dd5d0fb5a323e74f156ea29fecd76c56ae843837f512dc37e536",
+      "bytes": 10543
+    },
+    "references/UPSTREAM-REVIEW.md": {
+      "sha256": "876355ed4fda0463e67b9a82dd0fa75e04b791dfc7cff9460ebb1740220c21e2",
+      "bytes": 8251
+    },
+    "references/PRD.md": {
+      "sha256": "9309deaba72f354eee57d2e28a48b99c2f99455c3569f12012dc47daf200bc05",
+      "bytes": 11310
+    }
+  }
+}

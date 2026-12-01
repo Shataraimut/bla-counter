@@ -10,7 +10,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: BLC version
+      label: LLA version
       description: Output of `node dist/cli/main.js doctor`
       placeholder: "0.3.0"
     validations:

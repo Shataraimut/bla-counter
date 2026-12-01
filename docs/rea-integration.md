@@ -1,6 +1,6 @@
-# BLC + REA — combined reversing stack for BLA-protected JavaScript
+# LLA + REA — combined reversing stack for BLA-protected JavaScript
 
-BLC-Counter answers *what is protected and what does it actually do*. REA answers *what
+LLA-Counter answers *what is protected and what does it actually do*. REA answers *what
 is this program semantically*. Chained in that order, a woven BLA artifact becomes a
 small, behavior-verified slice that a general-purpose agent can read; run REA on the raw
 artifact and the decoy corpus exhausts the context window, run it on the recovered slice
@@ -11,7 +11,7 @@ and the payload is the only code left.
 | Component | Pin | Notes |
 |---|---|---|
 | `rea-agents` | npm `rea-agents@7.0.0`, integrity `sha512-aIQx6EVG94lYF0B6CR9LZY0Su+rfhekljIgEdCrAvB/YwIeL9heJYgDDXvKn/2XIbuggNLAs512JmWmAodGMng==` | MIT; GitHub `morluto/rea` main `82613c0aceb755e2f69f346f0e8e947514689542`; MCP server + CLI; static JavaScript application analysis runs without the native engine |
-| BLC | this repository, `dist/mcp/server.js` | eleven typed tools (incl. `blc_unseal`, `blc_recover`); sandboxed differential evaluation |
+| LLA | this repository, `dist/mcp/server.js` | eleven typed tools (incl. `lla_unseal`, `lla_recover`); sandboxed differential evaluation |
 
 REA install:
 
@@ -32,10 +32,10 @@ Both servers speak MCP over stdio. One client session, two servers:
 ```json
 {
   "mcpServers": {
-    "blc": {
+    "lla": {
       "command": "node",
-      "args": ["D:/mmmm/bla-counter/dist/mcp/server.js"],
-      "env": { "BLC_SCOPE_DIR": "D:/mmmm/bla-counter/fixtures/scopes" }
+      "args": ["D:/mmmm/lla/dist/mcp/server.js"],
+      "env": { "LLA_SCOPE_DIR": "D:/mmmm/lla/fixtures/scopes" }
     },
     "rea": {
       "command": "npx",
@@ -46,18 +46,18 @@ Both servers speak MCP over stdio. One client session, two servers:
 ```
 
 `npx` resolves the pinned version; the setup step (`npx rea-agents setup`) writes REA's own
-local config once. BLC needs no network and no setup beyond `npm run build`.
+local config once. LLA needs no network and no setup beyond `npm run build`.
 
 ## Workflow
 
-1. **Admit and classify — `blc_open` → `blc_detect`.**
+1. **Admit and classify — `lla_open` → `lla_detect`.**
    Scope-checked admission pins the SHA-256. Detection reports `confirmed` for registered
    artifacts (trusted manifest) and structural signals otherwise. Blind structural
    detection does not fire on real BLA stage-1 output (measured: 0/12), so provenance and
    behavior are the operative checks, not regexes.
 
-2. **Unseal executable containers — `blc_unseal`.**
-   When the artifact is an EXE-prefixed ASAR, a ZIP, or a `#BLC-SEALED#` raw blob whose
+2. **Unseal executable containers — `lla_unseal`.**
+   When the artifact is an EXE-prefixed ASAR, a ZIP, or a `#LLA-SEALED#` raw blob whose
    payload is ciphertext, unseal extracts the container structurally, harvests decrypt
    keys and declared sha256 digests from the loader text embedded in the artifact itself,
    and accepts a plaintext only on a declared-digest match or JS-structural validation.
@@ -69,12 +69,12 @@ local config once. BLC needs no network and no setup beyond `npm run build`.
    first-class target for the steps below. Steps 2 and 3 are alternatives, not a forced
    pair: already-plaintext artifacts skip 2.
 
-3. **Prove the oracle — `blc_test`.**
+3. **Prove the oracle — `lla_test`.**
    Registered plan assertions execute inside the permission sandbox against the
    *original* bytes (or the digest-confirmed unsealed plaintext). This is the ground
    truth the recovery step is measured against.
 
-4. **Counterfactual recovery — `blc_recover`.**
+4. **Counterfactual recovery — `lla_recover`.**
    The recovery worker repeatedly proposes statement deletions, evaluates the candidate
    source over a differential grid (plan assertions plus numeric/empty-string probes),
    keeps only deletions that leave every grid output identical, and re-verifies the final
@@ -89,15 +89,15 @@ local config once. BLC needs no network and no setup beyond `npm run build`.
    the payload rather than the decoy corpus. REA returns structure, call graph and
    application-level summary for the payload.
 
-6. **Re-verify — `blc_test` on the slice.**
+6. **Re-verify — `lla_test` on the slice.**
    Feed the recovered file back through the fixture harness under a fresh registered entry
    (or the same plan through the CLI) to confirm the reconstruction target still passes
    the oracle. Any semantic claim assembled by REA is checked against this, never against
    the decoy corpus.
 
-Full sealed chain, one line per step: `blc_open <exe>` → `blc_unseal` (derived session)
-→ `blc_test` on the derived target → `blc_recover` on the derived target → REA on the
-slice → `blc_test` re-verification. The sealed EXE is read once at admission and never
+Full sealed chain, one line per step: `lla_open <exe>` → `lla_unseal` (derived session)
+→ `lla_test` on the derived target → `lla_recover` on the derived target → REA on the
+slice → `lla_test` re-verification. The sealed EXE is read once at admission and never
 touched again.
 
 ## Measured recovery results (this repository)
@@ -128,7 +128,7 @@ by test A15:
 | EXE-prefixed ASAR (`dev/hold-arith-sealed.bin`) | AES-256-GCM; key as hex literal in loader | digest-confirmed decrypt, oracle 10/10 on plaintext, slice smaller, container sha256 unchanged |
 | EXE-prefixed ASAR (`dev/hold-arith-runtime-sealed.bin`) | AES-256-GCM; key derived at runtime (`createHash("sha256")` over an embedded seed) | literal-harvest fails by construction; sandboxed loader-eval captures the derived key and plaintext, digest-confirmed, same chain |
 | ZIP with prepended bytes (`dev/hold-strings-sealed.bin`) | AES-256-CBC; key via `Buffer.from("<base64>","base64")` | same chain, entries extracted from central directory |
-| raw `#BLC-SEALED#` blob (`dev/hold-state-sealed.bin`) | repeating XOR, 16-byte key; key/digest in header comments | same chain, structural validation plus digest confirmation |
+| raw `#LLA-SEALED#` blob (`dev/hold-state-sealed.bin`) | repeating XOR, 16-byte key; key/digest in header comments | same chain, structural validation plus digest confirmation |
 
 A tampered ciphertext copy is refused (`UNSUPPORTED_FORMAT`); nothing is guessed.
 

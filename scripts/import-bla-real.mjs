@@ -28,7 +28,7 @@ async function main() {
   for (const family of FAMILIES) {
     for (const seedIdx of SEEDS) {
       for (const intensity of INTENSITIES) {
-        const fileName = `${family}-${intensity}-bla-blc-verify-${seedIdx}.js`;
+        const fileName = `${family}-${intensity}-bla-lla-verify-${seedIdx}.js`;
         const source = path.join(UPSTREAM_DIR, "work", "out", fileName);
         const content = await fsp.readFile(source);
         const rel = `upstream/bla-3.7.0/seed-${seedIdx}/${family}-${intensity}.js`;
@@ -52,7 +52,7 @@ async function main() {
         provenance.push({
           fixtureId: `bla-real-${family}-${intensity}-s${seedIdx}`,
           upstreamFile: `work/out/${fileName}`,
-          command: `node dist/cli.js protect work/orig/${family}.js -o work/out/${fileName} --intensity ${intensity} --seed bla-blc-verify-${seedIdx} --json`,
+          command: `node dist/cli.js protect work/orig/${family}.js -o work/out/${fileName} --intensity ${intensity} --seed bla-lla-verify-${seedIdx} --json`,
           sha256: digest,
           bytes: content.length,
         });
@@ -85,7 +85,7 @@ async function main() {
       host: "Windows 10.0.26300 x64, Node v24.18.0",
       mode: "protect (Stage-1 CLI shielding); no --llm-directives, no agent weave, no credentials",
       intensities: INTENSITIES,
-      seeds: SEEDS.map((n) => `bla-blc-verify-${n}`),
+      seeds: SEEDS.map((n) => `bla-lla-verify-${n}`),
       byteDeterminism: "not byte-identical across reruns with the same seed; each artifact hash is pinned in fixtures/manifests/bla-real.json",
     },
     artifacts: provenance,

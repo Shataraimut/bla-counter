@@ -13,7 +13,7 @@ Research snapshot: 2026-12-01. This is an original design guide derived from the
 ## Architecture-to-counter work map
 These module paths were identified in public upstream architecture documentation; the implementation agent must inspect the actual source at the pinned revision. The following counter requirements are proposed by this project.
 
-| Upstream path under src/ | What to study | BLC design response | Test |
+| Upstream path under src/ | What to study | LLA design response | Test |
 |---|---|---|---|
 | identity.ts; shields/exhaustion/ | Resource assumptions and analysis complexity | Bound work independent of artifact claims, compact outputs, preserve partial status | A02 |
 | shields/deception/ | Misleading comments, structure and diagnostic claims | Isolate text and require provenance and independent corroboration | A04/A05 |
@@ -39,7 +39,7 @@ These module paths were identified in public upstream architecture documentation
 **Version drift:** BLA has multiple formats and optional features. A negative indicator or a successful test on one release cannot establish universal resistance. Test both version and configuration as independent axes, and report exact coverage.
 
 ## Evidence versus estimates
-Upstream README and issue #319 describe an independent v3.6.0 evaluation with 1.86–3.58x adjusted median input-token amplification on four qualifying targets, while all 15 protected runs passed the reported functional checks. These are historical results for that setup, not predictions of BLC performance. Verify the complete methodology and any updated upstream data before reproducing. Do not use upstream projected token multipliers as empirical observations.
+Upstream README and issue #319 describe an independent v3.6.0 evaluation with 1.86–3.58x adjusted median input-token amplification on four qualifying targets, while all 15 protected runs passed the reported functional checks. These are historical results for that setup, not predictions of LLA performance. Verify the complete methodology and any updated upstream data before reproducing. Do not use upstream projected token multipliers as empirical observations.
 
 ## Historical reproducibility anchor
 Issue #319 (opened 2026-11-27) identifies v3.6.0 commit `8dcf9858f5c931e26c4d3526b29c8e10a97ec17f`. The issue and official repository were rechecked on 2026-12-01 for this handoff; the reported commit is a research anchor, not a verified local checkout or latest release. Resolve it and any chosen newer revision independently. Record exact observations in `docs/upstream-review.md` using the supplied template.

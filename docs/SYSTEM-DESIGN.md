@@ -57,15 +57,15 @@ Evidence kinds and required fields follow PRD. Store stable, content-addressed e
 ## MCP tool behavior supplement
 | Tool | Key validation and stop conditions |
 |---|---|
-| blc_open | `scopeId` resolves in host-owned registry; `budgetProfile` allowlisted; target inside approved root; no caller-supplied permissions |
-| blc_detect | session valid; trusted provenance vs blind classification clearly separated; no exact-version claim without provenance |
-| blc_plan | bounded question; plan consists of IDs from adapter registry; budget estimate is not a guarantee |
-| blc_inspect | operation in current plan and scope; cursor bound to query/session; return bounded evidence page |
-| blc_evidence | claim text bounded; evidence references valid; verified status requires independent basis |
-| blc_test | plan ID pre-registered by host; no script/argv supplied by model; sandbox unavailable -> refusal |
-| blc_report | partial report possible on exhausted session; no new inspection as side effect |
-| blc_benchmark | only host-approved manifest/profile; offline by default; optional paid runs are not enabled from model text |
-| blc_doctor | no target inspection; version/capability and sandbox readiness only, no environment secrets |
+| lla_open | `scopeId` resolves in host-owned registry; `budgetProfile` allowlisted; target inside approved root; no caller-supplied permissions |
+| lla_detect | session valid; trusted provenance vs blind classification clearly separated; no exact-version claim without provenance |
+| lla_plan | bounded question; plan consists of IDs from adapter registry; budget estimate is not a guarantee |
+| lla_inspect | operation in current plan and scope; cursor bound to query/session; return bounded evidence page |
+| lla_evidence | claim text bounded; evidence references valid; verified status requires independent basis |
+| lla_test | plan ID pre-registered by host; no script/argv supplied by model; sandbox unavailable -> refusal |
+| lla_report | partial report possible on exhausted session; no new inspection as side effect |
+| lla_benchmark | only host-approved manifest/profile; offline by default; optional paid runs are not enabled from model text |
+| lla_doctor | no target inspection; version/capability and sandbox readiness only, no environment secrets |
 
 Use official MCP SDK and negotiate protocol rather than pinning imaginary version strings. Resources are static reviewed text, not artifact-derived instructions. Include tests for actual stdio handshake, discovery, schema failure, tool result semantics and cancellation. Keep protocol stdout clean; diagnostics stderr and redacted.
 

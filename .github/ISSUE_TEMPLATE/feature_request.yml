@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Scope reminder: BLC works on **owner-authorized artifacts only**. Proposals whose
+        Scope reminder: LLA works on **owner-authorized artifacts only**. Proposals whose
         purpose is third-party license bypass, secret extraction, or host execution of
         unknown artifacts are out of scope.
   - type: dropdown

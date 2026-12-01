@@ -39,7 +39,7 @@ export interface TempLab {
 
 export async function makeTempLab(options?: { sandboxEnabled?: boolean }): Promise<TempLab> {
   ensureFixtures();
-  const root = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-test-"));
+  const root = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-test-"));
   const scopeDir = path.join(root, "scopes");
   await fsp.mkdir(scopeDir, { recursive: true });
   const scope = {

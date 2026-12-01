@@ -8,9 +8,9 @@ interface BenchmarkShape {
   mode: string;
   evaluated: number;
   excluded: { nonJavaScript: number; unknownLabel: number; integrityMismatch: number };
-  blc: { tp: number; fp: number; tn: number; fn: number; abstained: number };
+  lla: { tp: number; fp: number; tn: number; fn: number; abstained: number };
   naive: { tp: number; fp: number; tn: number; fn: number; abstained: number };
-  attempts: { fixtureId: string; expected: string; blc: string; naive: boolean }[];
+  attempts: { fixtureId: string; expected: string; lla: string; naive: boolean }[];
   tokensMeasured: null;
 }
 
@@ -42,7 +42,7 @@ describe("A10 offline-mock benchmark", () => {
     expect(data.excluded.nonJavaScript).toBeGreaterThanOrEqual(8);
     expect(data.excluded.unknownLabel).toBeGreaterThanOrEqual(2);
     expect(data.excluded.integrityMismatch).toBe(0);
-    const total = data.blc.tp + data.blc.fp + data.blc.tn + data.blc.fn + data.blc.abstained;
+    const total = data.lla.tp + data.lla.fp + data.lla.tn + data.lla.fn + data.lla.abstained;
     expect(total).toBe(data.evaluated);
     const naiveTotal = data.naive.tp + data.naive.fp + data.naive.tn + data.naive.fn + data.naive.abstained;
     expect(naiveTotal).toBe(data.evaluated);

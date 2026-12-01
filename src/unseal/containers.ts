@@ -21,7 +21,7 @@ const MAX_ENTRY_BYTES = 24 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 64 * 1024 * 1024;
 const MAX_ASAR_HEADER = 16 * 1024 * 1024;
 const MAX_ASAR_SCAN_HITS = 64;
-export const RAW_BLOB_MARKER = "#BLC-SEALED#";
+export const RAW_BLOB_MARKER = "#LLA-SEALED#";
 
 interface AsarNode {
   files?: Record<string, AsarNode>;

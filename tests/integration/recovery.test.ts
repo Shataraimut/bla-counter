@@ -26,7 +26,7 @@ function service(recoveryDir: string): BlcService {
 
 describe("A14 counterfactual recovery on real BLA artifacts", () => {
   it("recovers seed-1 arith-balanced with full plan verification", async () => {
-    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-recover-test-"));
+    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-recover-test-"));
     try {
       const svc = service(outDir);
       const target = path.join(repoRoot, "fixtures", "upstream", "bla-3.7.0", "seed-1", "arith-balanced.js");
@@ -51,7 +51,7 @@ describe("A14 counterfactual recovery on real BLA artifacts", () => {
   }, 300_000);
 
   it("recovers seed-2 arith-bankrupt down to the payload-bearing slice", async () => {
-    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-recover-test-"));
+    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-recover-test-"));
     try {
       const svc = service(outDir);
       const target = path.join(repoRoot, "fixtures", "upstream", "bla-3.7.0", "seed-2", "arith-bankrupt.js");
@@ -72,7 +72,7 @@ describe("A14 counterfactual recovery on real BLA artifacts", () => {
   }, 600_000);
 
   it("refuses recovery for an unknown session", async () => {
-    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-recover-test-"));
+    const outDir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-recover-test-"));
     try {
       const svc = service(outDir);
       const env = await svc.recover({ sessionId: "s-missing", planId: "arith-plan" });

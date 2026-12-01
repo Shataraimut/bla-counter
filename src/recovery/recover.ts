@@ -220,7 +220,7 @@ async function runRound(
   accepted: RecoverRange[],
   candidates: RecoverRange[],
 ): Promise<RoundResult> {
-  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-recover-"));
+  const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-recover-"));
   try {
     const requestPath = path.join(dir, "request.json");
     await fsp.writeFile(requestPath, JSON.stringify({ fixturePath, expectedSha256, grid, accepted, candidates }), "utf8");
@@ -322,7 +322,7 @@ async function eliminateStage(
       throw new BlcError("MALFORMED_INPUT", `recovery round failed: ${result.detail ?? result.status}`);
     }
     const passRanges = result.data.passes;
-    if (process.env.BLC_RECOVER_TRACE) {
+    if (process.env.LLA_RECOVER_TRACE) {
       process.stderr.write(
         `recover ${tag} round ${rounds}: batch=${batch.length} passes=${passRanges.length} union=${result.data.unionOk} accepted=${acceptedDeletions} remaining=${remaining.length} ms=${Date.now() - roundStart}\n`,
       );

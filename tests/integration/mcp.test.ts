@@ -5,20 +5,20 @@ import path from "node:path";
 import { repoRoot } from "../helpers.js";
 
 const EXPECTED_TOOLS = [
-  "blc_open",
-  "blc_detect",
-  "blc_plan",
-  "blc_inspect",
-  "blc_evidence",
-  "blc_test",
-  "blc_unseal",
-  "blc_recover",
-  "blc_report",
-  "blc_benchmark",
-  "blc_doctor",
+  "lla_open",
+  "lla_detect",
+  "lla_plan",
+  "lla_inspect",
+  "lla_evidence",
+  "lla_test",
+  "lla_unseal",
+  "lla_recover",
+  "lla_report",
+  "lla_benchmark",
+  "lla_doctor",
 ];
 
-const EXPECTED_RESOURCES = ["blc://guides/architecture", "blc://guides/testing", "blc://guides/skill"];
+const EXPECTED_RESOURCES = ["lla://guides/architecture", "lla://guides/testing", "lla://guides/skill"];
 
 describe("A11 MCP server over a real stdio handshake", () => {
   let client: Client;
@@ -30,7 +30,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
       cwd: repoRoot,
       stderr: "pipe",
     });
-    client = new Client({ name: "blc-test-client", version: "0.0.1" });
+    client = new Client({ name: "lla-test-client", version: "0.0.1" });
     await client.connect(transport);
   }, 60_000);
 
@@ -51,14 +51,14 @@ describe("A11 MCP server over a real stdio handshake", () => {
     const listing = await client.listResources();
     const uris = listing.resources.map((r) => r.uri).sort();
     expect(uris).toEqual([...EXPECTED_RESOURCES].sort());
-    const read = await client.readResource({ uri: "blc://guides/testing" });
+    const read = await client.readResource({ uri: "lla://guides/testing" });
     const first = read.contents[0] as { text?: string };
     expect(first.text && first.text.length).toBeGreaterThan(100);
   });
 
   it("runs the full tool chain against a protected fixture", async () => {
     const open = await client.callTool({
-      name: "blc_open",
+      name: "lla_open",
       arguments: { scopeId: "synthetic-lab", target: "fixtures/generated/development/dev-arith-protected.js" },
     });
     const openEnv = JSON.parse((open.content as { text: string }[])[0]!.text) as {
@@ -68,7 +68,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
     expect(openEnv.status).toBe("ok");
     const sessionId = openEnv.data.sessionId;
 
-    const detect = await client.callTool({ name: "blc_detect", arguments: { sessionId } });
+    const detect = await client.callTool({ name: "lla_detect", arguments: { sessionId } });
     const detectEnv = JSON.parse((detect.content as { text: string }[])[0]!.text) as {
       status: string;
       data: { classification: string };
@@ -76,7 +76,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
     expect(detectEnv.status).toBe("ok");
     expect(detectEnv.data.classification).toBe("confirmed");
 
-    const tested = await client.callTool({ name: "blc_test", arguments: { sessionId, planId: "arith-plan" } });
+    const tested = await client.callTool({ name: "lla_test", arguments: { sessionId, planId: "arith-plan" } });
     const testEnv = JSON.parse((tested.content as { text: string }[])[0]!.text) as {
       status: string;
       data: { run: { passed: number } };
@@ -87,7 +87,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
 
   it("runs the sealed-container chain: open → unseal → test derived", async () => {
     const open = await client.callTool({
-      name: "blc_open",
+      name: "lla_open",
       arguments: { scopeId: "synthetic-lab", target: "fixtures/generated/development/dev-arith-sealed.bin" },
     });
     const openEnv = JSON.parse((open.content as { text: string }[])[0]!.text) as {
@@ -97,7 +97,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
     expect(openEnv.status).toBe("ok");
 
     const unsealed = await client.callTool({
-      name: "blc_unseal",
+      name: "lla_unseal",
       arguments: { sessionId: openEnv.data.sessionId, planId: "arith-plan" },
     });
     const unsealEnv = JSON.parse((unsealed.content as { text: string }[])[0]!.text) as {
@@ -114,7 +114,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
     expect(unsealEnv.data.derived).not.toBeNull();
 
     const tested = await client.callTool({
-      name: "blc_test",
+      name: "lla_test",
       arguments: { sessionId: unsealEnv.data.derived!.sessionId, planId: "arith-plan" },
     });
     const testEnv = JSON.parse((tested.content as { text: string }[])[0]!.text) as {
@@ -127,7 +127,7 @@ describe("A11 MCP server over a real stdio handshake", () => {
   }, 120_000);
 
   it("returns structured errors for invalid arguments", async () => {
-    const missing = await client.callTool({ name: "blc_detect", arguments: {} });
+    const missing = await client.callTool({ name: "lla_detect", arguments: {} });
     const missingText = (missing.content as { text: string }[])[0]!.text;
     if (missingText.startsWith("{")) {
       expect((JSON.parse(missingText) as { status: string }).status).toBe("error");
@@ -135,16 +135,16 @@ describe("A11 MCP server over a real stdio handshake", () => {
       expect(missing.isError).toBe(true);
     }
 
-    const unknownSession = await client.callTool({ name: "blc_evidence", arguments: { sessionId: "s-does-not-exist" } });
+    const unknownSession = await client.callTool({ name: "lla_evidence", arguments: { sessionId: "s-does-not-exist" } });
     const unknownEnv = JSON.parse((unknownSession.content as { text: string }[])[0]!.text) as { status: string };
     expect(unknownEnv.status).toBe("error");
 
-    const unknownTool = await client.callTool({ name: "blc_not_a_tool", arguments: {} });
+    const unknownTool = await client.callTool({ name: "lla_not_a_tool", arguments: {} });
     expect(unknownTool.isError).toBe(true);
   });
 
   it("doctor reports sandbox and registry state through the protocol", async () => {
-    const doctor = await client.callTool({ name: "blc_doctor", arguments: {} });
+    const doctor = await client.callTool({ name: "lla_doctor", arguments: {} });
     const env = JSON.parse((doctor.content as { text: string }[])[0]!.text) as {
       status: string;
       data: { sandbox: { workerPresent: boolean; probe: { available: boolean } }; fixtures: { manifestsPresent: boolean } };

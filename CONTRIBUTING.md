@@ -1,4 +1,4 @@
-# Contributing to BLA-Counter
+# Contributing to LLA
 
 Thanks for wanting to build this out. This project has opinions — read this file before
 your first PR. None of it is bureaucracy; each rule exists because a real failure mode is
@@ -25,8 +25,8 @@ documented instead of hidden.
 ## Dev setup
 
 ```sh
-git clone https://github.com/Shataraimut/bla-counter.git
-cd bla-counter
+git clone https://github.com/Shataraimut/lla.git
+cd lla
 npm ci
 npm run build
 npm run fixtures:generate   # writes fixtures/generated/ (gitignored) + verifies manifest
@@ -75,7 +75,7 @@ means updating that list, the README, and the skill in the same PR.
 **Version bumps.** `TOOL_VERSION` in `src/core/schemas.ts` and `package.json` move
 together. The CHANGELOG gets an entry with the same date.
 
-**Skill packaging.** `npm run build:skill` regenerates `skills/bla-counter/` from the
+**Skill packaging.** `npm run build:skill` regenerates `skills/lla/` from the
 root `SKILL.md` + root `references/`. Edit the root copies; packaged ones are build
 output.
 
@@ -91,7 +91,7 @@ observed without loosening the sandbox — keep it that way.
 fixture in `src/fixtures/generate.ts`, a unit test, and an integration leg.
 
 **New test obligation / oracle path** — `src/core/` plus a plan entry in the lab
-manifest schema. Plans are registered, not ad-hoc: `blc test` only runs registered
+manifest schema. Plans are registered, not ad-hoc: `lla test` only runs registered
 plans against hash-pinned fixtures.
 
 **New sealed-container shape** — `src/unseal/` (`unseal.ts` structural extraction,

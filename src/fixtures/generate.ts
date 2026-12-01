@@ -326,7 +326,7 @@ function toyWasm(): Buffer {
     name,
     Buffer.from([0x00, 0x00]),
   ]);
-  const customName = Buffer.from("blc.fixture", "utf8");
+  const customName = Buffer.from("lla.fixture", "utf8");
   const customPayload = Buffer.concat([uleb(customName.length), customName]);
   return Buffer.concat([
     header,
@@ -448,9 +448,9 @@ function pePrefix(label: string): Buffer {
 
 function sealedArithBinary(): Buffer {
   const plaintext = Buffer.from(arithProtected(mulberry32(777), false), "utf8");
-  const key = createHash("sha256").update("blc-sealed-arith-key-v1").digest();
+  const key = createHash("sha256").update("lla-sealed-arith-key-v1").digest();
   const digest = sha256(plaintext);
-  const iv = createHash("sha256").update("blc-sealed-arith-iv-v1").digest().subarray(0, 12);
+  const iv = createHash("sha256").update("lla-sealed-arith-iv-v1").digest().subarray(0, 12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   const blob = Buffer.concat([iv, ciphertext, cipher.getAuthTag()]);
@@ -474,10 +474,10 @@ module.exports = { boot, EXPECTED };
 
 function sealedRuntimeArithBinary(): Buffer {
   const plaintext = Buffer.from(arithProtected(mulberry32(780), false), "utf8");
-  const seedHex = createHash("sha256").update("blc-runtime-seed-arith-v1").digest("hex");
+  const seedHex = createHash("sha256").update("lla-runtime-seed-arith-v1").digest("hex");
   const key = createHash("sha256").update(Buffer.from(seedHex, "hex")).digest();
   const digest = sha256(plaintext);
-  const iv = createHash("sha256").update("blc-runtime-iv-arith-v1").digest().subarray(0, 12);
+  const iv = createHash("sha256").update("lla-runtime-iv-arith-v1").digest().subarray(0, 12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   const blob = Buffer.concat([iv, ciphertext, cipher.getAuthTag()]);
@@ -502,9 +502,9 @@ module.exports = { boot, EXPECTED };
 
 function sealedStringsBinary(): Buffer {
   const plaintext = Buffer.from(stringsProtected(mulberry32(778)), "utf8");
-  const key = createHash("sha256").update("blc-sealed-strings-key-v1").digest();
+  const key = createHash("sha256").update("lla-sealed-strings-key-v1").digest();
   const digest = sha256(plaintext);
-  const iv = createHash("sha256").update("blc-sealed-strings-iv-v1").digest().subarray(0, 16);
+  const iv = createHash("sha256").update("lla-sealed-strings-iv-v1").digest().subarray(0, 16);
   const cipher = createCipheriv("aes-256-cbc", key, iv);
   const blob = Buffer.concat([iv, cipher.update(plaintext), cipher.final()]);
   const loader = `// synthetic sealed bootstrap (zip + aes-256-cbc)
@@ -526,7 +526,7 @@ module.exports = { open, EXPECTED };
 
 function sealedStateBinary(): Buffer {
   const plaintext = Buffer.from(stateProtected(mulberry32(779)), "utf8");
-  const key = createHash("sha256").update("blc-sealed-state-key-v1").digest().subarray(0, 16);
+  const key = createHash("sha256").update("lla-sealed-state-key-v1").digest().subarray(0, 16);
   const digest = sha256(plaintext);
   const blob = Buffer.alloc(plaintext.length);
   for (let i = 0; i < plaintext.length; i += 1) blob[i] = plaintext[i]! ^ key[i % key.length]!;
@@ -534,7 +534,7 @@ function sealedStateBinary(): Buffer {
     `// synthetic sealed core (raw marker + repeating-xor)\n// key=${key.toString("hex")}\n// digest=${digest}\n`,
     "utf8",
   );
-  return Buffer.concat([pePrefix("raw marker + xor payload"), header, Buffer.from("#BLC-SEALED#", "latin1"), u32le(blob.length), blob]);
+  return Buffer.concat([pePrefix("raw marker + xor payload"), header, Buffer.from("#LLA-SEALED#", "latin1"), u32le(blob.length), blob]);
 }
 
 // ---------- ed25519 lab keys ----------
@@ -617,8 +617,8 @@ function generateSplit(out: Output, ctx: SplitContext): { arithEntries: FixtureE
   addJs("hash-mismatch", simpleJs(), "clean", "unknown", null, "integrity");
 
   // integrity sidecars
-  const trusted = keyFromSeed("blc-lab-trusted-key-v1");
-  const selfSupplied = keyFromSeed("blc-lab-self-supplied-key-v1");
+  const trusted = keyFromSeed("lla-lab-trusted-key-v1");
+  const selfSupplied = keyFromSeed("lla-lab-self-supplied-key-v1");
   const writeSidecar = (name: string, key: { publicKeyPem: string; privateKeyPem: string }, options: { corrupt?: boolean; wrongHash?: boolean }): void => {
     const rel = `${dir}/${prefix}-${name}.js`;
     const source = out.files.find((f) => f.relPath === rel)?.content ?? Buffer.from("");
@@ -728,20 +728,11 @@ async function writeSqliteFixture(out: Output, split: string, prefix: string): P
   const rel = `generated/${split}/${prefix}-toy.sqlite`;
   const absPath = path.join(process.cwd(), "fixtures", rel);
   await fsp.mkdir(path.dirname(absPath), { recursive: true });
-  await fsp.rm(absPath, { force: true });
-  try {
-    const sqlite = (await import("node:sqlite")) as { DatabaseSync: new (p: string) => { exec(sql: string): void; close(): void } };
-    const db = new sqlite.DatabaseSync(absPath);
-    try {
-      db.exec("CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
-      db.exec("INSERT INTO kv (k, v) VALUES ('fixture', 'synthetic-lab')");
-    } finally {
-      db.close();
-    }
-  } catch {
-    return null;
-  }
-  const bytes = await fsp.readFile(absPath);
+  // SQLite page bytes depend on the bundled library version, so the fixture is a
+  // committed canonical file copied verbatim — cross-platform manifest stability.
+  const canonical = path.join(process.cwd(), "fixtures", "canonical", "toy.sqlite");
+  const bytes = await fsp.readFile(canonical);
+  await fsp.writeFile(absPath, bytes);
   return {
     fixtureId: `${prefix}-toy-sqlite`,
     family: "inventory",
@@ -866,7 +857,7 @@ async function main(): Promise<void> {
   const sqliteDev = await writeSqliteFixture(out, "development", "dev");
   const sqliteHold = await writeSqliteFixture(out, "holdout", "hold");
 
-  const trusted = keyFromSeed("blc-lab-trusted-key-v1");
+  const trusted = keyFromSeed("lla-lab-trusted-key-v1");
   out.add("keys/trusted-pub.pem", trusted.publicKeyPem);
 
   const plans = [arithPlan(), stringsPlan(), statePlan(), timeoutPlan()];

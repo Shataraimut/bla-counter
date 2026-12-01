@@ -26,7 +26,7 @@ export const FORMAT_CAPABILITIES: Record<FormatId, FormatCapability> = {
   asar: {
     status: "partial",
     operations: ["asar.inventory", "unseal.static", "unseal.loader-eval", "integrity.audit"],
-    limitations: ["Bounded header inventory; archive extraction happens only inside blc_unseal; real-Electron compatibility untested beyond the generated fixture."],
+    limitations: ["Bounded header inventory; archive extraction happens only inside lla_unseal; real-Electron compatibility untested beyond the generated fixture."],
   },
   sqlite: {
     status: "partial",

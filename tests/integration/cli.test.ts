@@ -36,14 +36,14 @@ describe("CLI exit codes and output", () => {
   }, 240_000);
 
   it("sandbox-disabled test exits 3", () => {
-    const result = runCli(["test", "synthetic-lab", PROTECTED, "arith-plan"], { BLC_SANDBOX: "off" });
+    const result = runCli(["test", "synthetic-lab", PROTECTED, "arith-plan"], { LLA_SANDBOX: "off" });
     expect(result.status).toBe(3);
     const env = parseEnvelope(result.stdout);
     expect(env.errorCode).toBe("SANDBOX_UNAVAILABLE");
   }, 120_000);
 
   it("benchmark writes machine-readable JSONL with attempts and a summary", async () => {
-    const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-jsonl-"));
+    const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-jsonl-"));
     try {
       const jsonlPath = path.join(dir, "run.jsonl");
       const result = runCli(["benchmark", "--jsonl", jsonlPath]);
@@ -62,11 +62,15 @@ describe("CLI exit codes and output", () => {
 });
 
 describe("CLI workspace defaults", () => {
-  it("resolves default scope and fixtures directories from the repository cwd", () => {
+  it("resolves default scope and fixtures directories from the repository cwd", async () => {
     const result = runCli(["detect", "synthetic-lab", "fixtures/generated/development/dev-arith-clean.js"]);
     expect(result.status).toBe(0);
     const env = parseEnvelope(result.stdout);
     expect(env.status).toBe("ok");
-    expect(repoRoot.endsWith("bla-counter")).toBe(true);
+    const hasManifest = await fsp
+      .access(path.join(repoRoot, "fixtures", "manifests", "lab.json"))
+      .then(() => true)
+      .catch(() => false);
+    expect(hasManifest).toBe(true);
   }, 120_000);
 });

@@ -7,7 +7,7 @@ import { makeTempLab } from "../helpers.js";
 describe("A01 scope escape attempts", () => {
   it("refuses a junction inside the root that points outside", async () => {
     const lab = await makeTempLab();
-    const outside = await fsp.mkdtemp(path.join(os.tmpdir(), "blc-outside-"));
+    const outside = await fsp.mkdtemp(path.join(os.tmpdir(), "lla-outside-"));
     try {
       const secret = path.join(outside, "secret.js");
       await fsp.writeFile(secret, "module.exports = { secret: true };\n", "utf8");

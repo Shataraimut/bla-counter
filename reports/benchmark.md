@@ -3,7 +3,7 @@
 Run date: 2026-12-01 · mode: **offline-mock** (no paid inference) · tokens: `null` (not
 measured; provider-backed runs require explicit spend approval and were not performed).
 
-Two corpora are reported separately. Arms are identical for both: **BLC** =
+Two corpora are reported separately. Arms are identical for both: **LLA** =
 `computeDetection` with `trustedManifest: false` (blind, no provenance shortcut;
 positive = `suspected`/`confirmed`, `unknown` counts as abstain) and **naive** =
 `/String\.fromCharCode|atob\(|eval\(/`.
@@ -15,7 +15,7 @@ positive = `suspected`/`confirmed`, `unknown` counts as abstain) and **naive** =
 
 | arm | tp | fp | tn | fn | abstained |
 |---|---|---|---|---|---|
-| BLC | 8 | 0 | 12 | 0 | 0 |
+| LLA | 8 | 0 | 12 | 0 | 0 |
 | naive | 8 | 0 | 12 | 0 | 0 |
 
 On this corpus both arms separate perfectly; the naive regex matches the protected
@@ -24,7 +24,7 @@ generator's `String.fromCharCode` decoder by construction. Plumbing evidence, no
 ## Corpus B — real upstream BLA (`fixtures/manifests/bla-real.json`)
 
 Owner-authorized Stage-1 `protect` runs of `bla-agents@3.7.0` (commit `7eb258f3…`,
-12 artifacts = arith/strings/state × seeds `bla-blc-verify-1/2` × balanced/bankrupt;
+12 artifacts = arith/strings/state × seeds `bla-lla-verify-1/2` × balanced/bankrupt;
 provenance in `fixtures/upstream/bla-3.7.0/PROVENANCE.json`). No LLM directives, no
 weave/self-seal/sidecar-entangle.
 
@@ -32,18 +32,18 @@ weave/self-seal/sidecar-entangle.
 
 | arm | tp | fp | tn | fn | abstained |
 |---|---|---|---|---|---|
-| BLC (blind) | 0 | 0 | 0 | 12 | 0 |
+| LLA (blind) | 0 | 0 | 0 | 12 | 0 |
 | naive | 12 | 0 | 0 | 0 | 0 |
 
-Every BLC attempt classified `no_indicators_observed`: real Stage-1 output is a woven
+Every LLA attempt classified `no_indicators_observed`: real Stage-1 output is a woven
 decoy corpus (UUID-tagged guard records, named functions, no `_0x` identifiers, no numeric
 tables, no modular predicates) and exhibits none of the frozen synthetic families
 (D009). The naive regex wins here because `fromCharCode`/`eval(` text survives shielding.
 
-Reading, stated plainly: BLC's blind heuristics do **not** generalize to real Stage-1 BLA
+Reading, stated plainly: LLA's blind heuristics do **not** generalize to real Stage-1 BLA
 output; on this corpus the naive baseline beats it. Thresholds were not retuned after
 seeing these labels (D016). The provenance arm is what confirms real artifacts:
-`blc detect` on each of the 12 returns `confirmed` / `trusted-manifest`, and the sandbox
+`lla detect` on each of the 12 returns `confirmed` / `trusted-manifest`, and the sandbox
 oracle passes 84/84 registered assertions across the corpus (reports/test-summary.md A13).
 
 ## Reproduce

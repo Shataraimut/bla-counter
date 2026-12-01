@@ -2,7 +2,7 @@
 
 ## Expected repository tree (target, not shipped code)
 ```text
-bla-counter/
+lla/
   START_HERE.md  AGENTS.md  PRD.md  TASK.md  SKILL.md
   README.md  SECURITY.md  LICENSE  CHANGELOG.md
   PROJECT_STATUS.md  DECISIONS.md
@@ -10,7 +10,7 @@ bla-counter/
   src/{core,adapters,verification,sandbox,benchmark,mcp,cli}/
   schemas/  fixtures/{generators,manifests,upstream.lock.json}
   tests/{unit,integration,adversarial,fixtures}/
-  skills/bla-counter/{SKILL.md,references/}
+  skills/lla/{SKILL.md,references/}
   docs/  references/  reports/  .github/workflows/
 ```
 Keep specifications separate from implementation artifacts. The root handoff documents are canonical; generate portable skill references from them at packaging time. A consistency test compares content hashes of generated copies. Runtime Skill references must remain usable without the development repo. Include actual verified MCP client setup and no automatic config changes.
@@ -23,7 +23,7 @@ Keep specifications separate from implementation artifacts. The root handoff doc
 - reports/capabilities.json: per-format operation support, test status and limitations; no unsupported format marked implemented.
 - reports/benchmark.md and raw JSONL attempts: corpus, arms, sample counts, preflight, metrics, missing data, failures and reproduction steps.
 - reports/test-summary.md: environment, command outputs/paths, pass/fail/skip counts, requirement/test traceability.
-- README: what BLC is and is not, requirements, local install, verified CLI/MCP examples, Skill installation, safe fixture walkthrough, reproduction, limitations.
+- README: what LLA is and is not, requirements, local install, verified CLI/MCP examples, Skill installation, safe fixture walkthrough, reproduction, limitations.
 
 ## Release checklist
 Confirm clean installation and build; core safety gates; no modifications to target originals; actual CLI/MCP integration; reviewed portable skill; benchmark labels correct; upstream sources pinned or clearly unavailable; release claims supported by reports; no credentials or unnecessary artifact copies in package. Report platform limitations. No automatic push/publish/deploy. Use MIT for original code if selected after review and preserve required upstream notices for any reused material. Do not claim upstream endorsement.

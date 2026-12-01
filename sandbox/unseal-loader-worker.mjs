@@ -1,4 +1,4 @@
-// Loader-eval worker for blc_unseal. Runs one loader script inside a vm context with a
+// Loader-eval worker for lla_unseal. Runs one loader script inside a vm context with a
 // stubbed fs and an instrumented crypto module, then reports captured key material and
 // plaintext. The loader never sees the host filesystem, network or child processes.
 import { promises as fsp } from "node:fs";
@@ -200,10 +200,10 @@ async function main() {
   }
   if (candidate) {
     for (const entry of ciphertexts) {
-      sandbox.__blcFn = candidate;
-      sandbox.__blcBuf = entry.bytes;
+      sandbox.__llaFn = candidate;
+      sandbox.__llaBuf = entry.bytes;
       try {
-        vm.runInContext("try { __blcFn(__blcBuf); } catch (e) { void e; }", context, { timeout: Math.min(timeoutMs, 4000) });
+        vm.runInContext("try { __llaFn(__llaBuf); } catch (e) { void e; }", context, { timeout: Math.min(timeoutMs, 4000) });
       } catch {
         // vm timeout on the export call ends this attempt; captured calls still count.
         break;

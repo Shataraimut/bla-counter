@@ -5,7 +5,7 @@ For each decision: ID, date, status, context, options, choice, rationale, tradeo
 ## D001 — Project root
 Date: 2026-12-01. Status: accepted.
 Context: `D:\mmmm` contains unrelated user work (AGENTS.md, README.md, reference/, setup/). START_HERE step 1 requires a separate root when the directory is occupied.
-Choice: `D:\mmmm\bla-counter`, own git repository.
+Choice: `D:\mmmm\lla`, own git repository.
 Evidence: `ls D:\mmmm`; this is the only directory created.
 
 ## D002 — Runtime pin
@@ -22,7 +22,7 @@ Revisit: security advisory or MCP SDK breaking change.
 ## D004 — Sandbox model
 Date: 2026-12-01. Status: accepted.
 Context: PRD requires a constrained sandbox and permits disabling execution paths when isolation cannot be proven.
-Choice: fixture execution happens in a child Node process using the permission model (`--permission --allow-fs-read=<fixture>`) plus `node:vm` evaluation with per-call timeouts, hash pinning and parent-side kill. Only manifest-registered, generator-produced fixtures may run. Residual risk documented in docs/threat-model.md: vm is not a hardened security boundary; network blocking is by construction (no primitives exposed in the vm context), not by OS enforcement. `blc_doctor` reports sandbox readiness honestly; tests can force `sandboxUnavailable` and the harness then refuses with `SANDBOX_UNAVAILABLE`.
+Choice: fixture execution happens in a child Node process using the permission model (`--permission --allow-fs-read=<fixture>`) plus `node:vm` evaluation with per-call timeouts, hash pinning and parent-side kill. Only manifest-registered, generator-produced fixtures may run. Residual risk documented in docs/threat-model.md: vm is not a hardened security boundary; network blocking is by construction (no primitives exposed in the vm context), not by OS enforcement. `lla_doctor` reports sandbox readiness honestly; tests can force `sandboxUnavailable` and the harness then refuses with `SANDBOX_UNAVAILABLE`.
 Revisit: when a container/VM backend is available, or when executing non-generated fixtures is requested (currently out of scope).
 
 ## D005 — Error code extension `TARGET_CHANGED`
@@ -33,12 +33,12 @@ Choice: add `TARGET_CHANGED` (and `SANDBOX_UNAVAILABLE` is used for disabled exe
 ## D006 — CLI exit code for executed-test failure
 Date: 2026-12-01. Status: accepted.
 Context: PRD specifies 0 complete, 2 partial/unsupported, 3 scope/sandbox refusal, 1 internal error, and says test failures are non-zero and separately identified in JSON.
-Choice: executed test failure exits 4, distinguished in JSON (`status: "ok"` with `data.failed > 0` would be ambiguous, so `blc test` returns exit 4 and the envelope status `partial` with a warning). CI treats 4 as failure. Documented in README.
+Choice: executed test failure exits 4, distinguished in JSON (`status: "ok"` with `data.failed > 0` would be ambiguous, so `lla test` returns exit 4 and the envelope status `partial` with a warning). CI treats 4 as failure. Documented in README.
 Revisit: if a wrapping harness needs different codes.
 
 ## D007 — Scope registry semantics
 Date: 2026-12-01. Status: accepted.
-Choice: host-owned JSON files in `scopes/` (override `BLC_SCOPES_DIR`). A relative `approvedRoot` resolves against the scope file's directory. `enabled: false`, missing authorizationReference, or an empty targets list combined with a disabled scope refuses admission. Scope content is hashed at admission and re-verified before every operation; edits mid-session refuse with `OUT_OF_SCOPE`. Targets inside the root are allowed unless `targets` is non-empty, in which case it is an allowlist of root-relative paths.
+Choice: host-owned JSON files in `scopes/` (override `LLA_SCOPES_DIR`). A relative `approvedRoot` resolves against the scope file's directory. `enabled: false`, missing authorizationReference, or an empty targets list combined with a disabled scope refuses admission. Scope content is hashed at admission and re-verified before every operation; edits mid-session refuse with `OUT_OF_SCOPE`. Targets inside the root are allowed unless `targets` is non-empty, in which case it is an allowlist of root-relative paths.
 Revisit: multi-root scopes.
 
 ## D008 — Upstream strategy
@@ -127,7 +127,7 @@ Date: 2026-12-01. Status: accepted.
 Context: REA (`rea-agents@7.0.0`, MIT) is a general-purpose reversing MCP; upstream
 evidence (BLA issue #319) shows its default static analysis is stopped by stage-1 woven
 output. Running it on the raw artifact spends context on the decoy corpus.
-Choice: BLC stays the admission/verification authority; recovery produces the
+Choice: LLA stays the admission/verification authority; recovery produces the
 behavior-verified slice; REA analyzes the slice for semantic reconstruction; the slice is
 re-verified against the oracle after reconstruction. The combined MCP config and workflow
 are documented in `docs/rea-integration.md`. REA itself is not executed inside this
@@ -143,7 +143,7 @@ dynamic approach (running the loader, hooking, dumping memory) would execute unt
 code and trip the integrity checks on the binary under analysis.
 Choice: unseal never executes or modifies the sealed binary. (1) Containers are located
 structurally: ASAR pickles by header magic (scan inside any prefix), ZIP by EOCD with
-prepended-bytes offset-shift tolerance, raw blobs by the `#BLC-SEALED#` marker; no
+prepended-bytes offset-shift tolerance, raw blobs by the `#LLA-SEALED#` marker; no
 disassembly, no PE section parsing. (2) Key material and declared digests are harvested
 from loader text embedded in the artifact itself — hex/base64 literals, `Buffer.from`
 calls, ASCII/UTF-16LE strings, capped at 32 keys and 64 digests — and no external key
@@ -170,7 +170,7 @@ startup (hash of a seed, concatenation, slicing). The static harvest in D019 onl
 literals, so those containers fail even though the loader text contains everything
 needed to reproduce the derivation.
 Choice: when static attempts produce no acceptable plaintext and the artifact carries
-both loader text and ciphertext blobs, `blc_unseal` evaluates the loader itself inside
+both loader text and ciphertext blobs, `lla_unseal` evaluates the loader itself inside
 the same sandbox posture used for testing: a `node --permission` child
 (`sandbox/unseal-loader-worker.mjs`) with per-file read grants (worker + request only),
 a vm script timeout, a `require` whitelist (crypto/buffer/zlib/path), stubbed `fs` that
@@ -188,3 +188,25 @@ loaders that never drive `final()` yield keys only, which are then tried against
 blobs with the standard scheme list. Measured on the runtime-key fixtures (A15):
 structure and digest match both hold, and the tampered container is still refused with
 `UNSUPPORTED_FORMAT` through the eval route.
+
+## D021 — Renamed to LLA (Look LLM Agents); SQLite fixture made canonical
+Date: 2026-12-02. Status: accepted.
+Context: the project publishes as `lla` — the name says what it does (look at LLM
+agents) and reads as an instrumentation tool rather than an adversary of its users.
+Separately, CI exposed a real determinism bug: `toy.sqlite` was written fresh by
+`node:sqlite` at generation time, and SQLite page bytes vary across bundled library
+versions, so the committed manifest could not match a regeneration on another Node
+build — both CI legs failed the reproducibility gate on exactly those two hashes.
+Choice: one breaking rename across the whole surface (package `lla`, binary `lla`, MCP
+tools `lla_*`, resources `lla://`, env vars `LLA_*`, sealed-blob marker `#LLA-SEALED#`)
+with no compatibility shims — 0.3.0 had no external consumers, so carrying both names
+would only slow the surface down. Historical seed labels that record what was actually
+executed (`bla-blc-verify-*` in `fixtures/upstream.lock.json` and `PROVENANCE.json`)
+are intentionally left untouched: provenance records are facts, not branding. The
+SQLite fixture is now a committed canonical file (`fixtures/canonical/toy.sqlite`)
+copied verbatim by the generator, restoring cross-platform manifest reproducibility.
+The rename does not touch references to `bla-agents` / BLA-the-analyzed-technique.
+Consequences: bump to 0.4.0 and move `TOOL_VERSION` together with the lockfile; the CI
+reproducibility gate now compares the regenerated manifest with the committed one on
+both OS legs; dependabot ignores semver-major bumps because pins are exact and bumped
+deliberately.

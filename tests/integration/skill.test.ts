@@ -14,10 +14,10 @@ interface SkillManifest {
 describe("portable Skill package", () => {
   it("builds with a manifest that matches the shipped bytes", async () => {
     execFileSync(process.execPath, ["scripts/build-skill.mjs"], { cwd: repoRoot, stdio: "pipe" });
-    const skillDir = path.join(repoRoot, "skills", "bla-counter");
+    const skillDir = path.join(repoRoot, "skills", "lla");
     const manifestRaw = await fsp.readFile(path.join(skillDir, "manifest.json"), "utf8");
     const manifest = JSON.parse(manifestRaw) as SkillManifest;
-    expect(manifest.package).toBe("bla-counter-skill");
+    expect(manifest.package).toBe("lla-skill");
     expect(Object.keys(manifest.files)).toContain("SKILL.md");
     expect(Object.keys(manifest.files)).toContain("references/TESTING.md");
     for (const [relative, recorded] of Object.entries(manifest.files)) {
@@ -27,6 +27,6 @@ describe("portable Skill package", () => {
       expect(content.length, relative).toBe(recorded.bytes);
     }
     const skillMd = await fsp.readFile(path.join(skillDir, "SKILL.md"), "utf8");
-    expect(skillMd).toMatch(/blc_open/);
+    expect(skillMd).toMatch(/lla_open/);
   });
 });

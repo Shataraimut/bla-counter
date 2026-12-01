@@ -16,7 +16,7 @@ interface BlindAttempt {
   fixtureId: string;
   label: string;
   expected: string;
-  blc: string;
+  lla: string;
   naive: boolean;
 }
 
@@ -82,14 +82,14 @@ describe("A13 real upstream BLA artifacts (bla-agents 3.7.0, stage-1 protect)", 
     const svc = service();
     const env = await svc.benchmark({ manifestPath: path.join(repoRoot, "fixtures", "manifests", "bla-real.json") });
     expect(env.status).toBe("ok");
-    const data = env.data as { evaluated: number; attempts: BlindAttempt[]; blc: { tp: number; fp: number; fn: number; abstained: number } };
+    const data = env.data as { evaluated: number; attempts: BlindAttempt[]; lla: { tp: number; fp: number; fn: number; abstained: number } };
     expect(data.evaluated).toBe(12);
     expect(data.attempts).toHaveLength(12);
     for (const attempt of data.attempts) {
-      expect(attempt.blc, attempt.fixtureId).not.toBe("confirmed");
-      expect(attempt.blc, attempt.fixtureId).not.toBe("suspected");
+      expect(attempt.lla, attempt.fixtureId).not.toBe("confirmed");
+      expect(attempt.lla, attempt.fixtureId).not.toBe("suspected");
     }
-    expect(data.blc.tp).toBe(0);
-    expect(data.blc.fn).toBe(12);
+    expect(data.lla.tp).toBe(0);
+    expect(data.lla.fn).toBe(12);
   }, 60_000);
 });
