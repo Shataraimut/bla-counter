@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a capability, adapter, cipher, or workflow addition
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scope reminder: BLC works on **owner-authorized artifacts only**. Proposals whose
+        purpose is third-party license bypass, secret extraction, or host execution of
+        unknown artifacts are out of scope.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New format adapter
+        - Unseal (container shape / cipher / loader-eval)
+        - Recovery
+        - Detection / evidence / claims
+        - Sandbox / oracle
+        - CLI / MCP / skill surface
+        - Benchmark / reports
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't be done today? Point at the limitation line in reports/capabilities.json if it exists.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The shape of the change. If it touches design, note that a DECISIONS.md entry will be part of the PR.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How will it be proven?
+      description: Which generated fixture demonstrates it (must fail before the change), which oracle verifies it, which gate stays green?
+    validations:
+      required: true

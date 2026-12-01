@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "toolVersion": "0.3.0",
+  "generatedAt": "2026-12-01",
+  "note": "States reflect what was executed and tested on this host: synthetic fixtures plus 12 owner-authorized bla-agents 3.7.0 Stage-1 artifacts; sealed-container and loader-eval chains tested on generated containers (A15).",
+  "formats": {
+    "javascript": {
+      "status": "tested",
+      "operations": ["js.inventory", "js.strings-comments", "js.parse-diagnostics", "js.semantics", "integrity.audit", "recover.counterfactual"],
+      "testedBy": ["A03 detection controls", "A04 injection decoys", "A07 sandbox lifecycle", "A12 adapters", "A14 recovery"],
+      "limitations": ["Declaration inventory only; behavior requires a registered fixture plan. Recovery equivalence is grid-bounded (D017)."]
+    },
+    "python": {
+      "status": "partial",
+      "operations": ["python.inventory", "integrity.audit"],
+      "testedBy": ["A12 adapters (valid + malformed)"],
+      "limitations": ["Heuristic structural line inventory; Python AST analysis is deferred (P4.1)."]
+    },
+    "wasm": {
+      "status": "tested",
+      "operations": ["wasm.inventory", "integrity.audit"],
+      "testedBy": ["A12 adapters (valid + malformed)"],
+      "limitations": ["Section/export inventory only; no code lifting or decompilation."]
+    },
+    "asar": {
+      "status": "partial",
+      "operations": ["asar.inventory", "integrity.audit", "unseal.static"],
+      "testedBy": ["A12 adapters (valid + malformed)", "A15 sealed container chain"],
+      "limitations": ["Header inventory is bounded; extraction happens only inside blc_unseal (static, plan-bound)."]
+    },
+    "sqlite": {
+      "status": "partial",
+      "operations": ["sqlite.inventory", "integrity.audit"],
+      "testedBy": ["A12 adapters (valid + malformed)"],
+      "limitations": ["Fixed read-only sqlite_master query; no arbitrary SQL, extensions or user functions."]
+    },
+    "safetensors": { "status": "detect-only", "operations": [], "testedBy": ["A12 detect + unsupported result"], "limitations": ["Metadata adapter deferred (P4.3)."] },
+    "gguf": { "status": "detect-only", "operations": [], "testedBy": [], "limitations": ["Metadata adapter deferred (P4.3)."] },
+    "native": { "status": "detect-only", "operations": ["unseal.static", "unseal.loader-eval"], "testedBy": ["A15 sealed container chain"], "limitations": ["Detection plus unseal (asar/zip/raw containers, embedded-key AES/XOR/RC4, sandboxed loader-eval for runtime-derived keys, digest confirmation); no native code analysis. ZIP64 unsupported; keys computed outside the loader are out of reach."] },
+    "dex": { "status": "detect-only", "operations": [], "testedBy": [], "limitations": ["Detection only; no DEX analysis."] },
+    "unknown": { "status": "unsupported", "operations": [], "testedBy": [], "limitations": ["Unrecognized format; analysis is unsupported."] }
+  }
+}

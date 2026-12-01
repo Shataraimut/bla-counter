@@ -1,0 +1,65 @@
+name: Bug report
+description: Something behaves incorrectly — a crash, wrong output, false claim, or gate failure
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run the gates from CONTRIBUTING.md and check `reports/test-summary.md`.
+        Security issues go through SECURITY.md, not public issues.
+  - type: input
+    id: version
+    attributes:
+      label: BLC version
+      description: Output of `node dist/cli/main.js doctor`
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11 / Node 24.22.1 / npm 11.x — or ubuntu-latest CI"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI
+        - MCP server
+        - Detection / adapters
+        - Sandbox / test execution
+        - Unseal (static or loader-eval)
+        - Recovery
+        - Benchmark
+        - Fixtures / generator
+        - Docs / skill package
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Exact commands, fixture IDs, plan IDs — enough for someone else to hit the same spot
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What happened, and what you expected. Paste the JSON envelope if available.
+    validations:
+      required: true
+  - type: dropdown
+    id: determinism
+    attributes:
+      label: Does it reproduce on a fresh `npm ci && npm run fixtures:generate`?
+      options:
+        - "Yes, deterministically"
+        - "Intermittent"
+        - "Not tried yet"
+    validations:
+      required: true

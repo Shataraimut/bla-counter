@@ -1,0 +1,68 @@
+{
+  "name": "bla-counter",
+  "version": "0.3.0",
+  "description": "BLC — local-first, evidence-backed analysis companion for owner-authorized software protected by adversarial analysis techniques (BLA-style).",
+  "license": "MIT",
+  "author": "ShangXd",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shataraimut/bla-counter.git"
+  },
+  "homepage": "https://github.com/Shataraimut/bla-counter#readme",
+  "bugs": {
+    "url": "https://github.com/Shataraimut/bla-counter/issues"
+  },
+  "keywords": [
+    "security",
+    "reverse-engineering",
+    "malware-analysis",
+    "llm-security",
+    "prompt-injection",
+    "obfuscation",
+    "deobfuscation",
+    "mcp",
+    "sandbox",
+    "evidence"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "blc": "dist/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "references",
+    "schemas",
+    "SKILL.md",
+    "sandbox",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run tests/unit tests/adversarial",
+    "test:integration": "vitest run tests/integration",
+    "fixtures:generate": "npm run build --silent && node dist/fixtures/generate.js",
+    "benchmark:quick": "npm run build --silent && node dist/cli/main.js benchmark --manifest fixtures/manifests/lab.json --profile quick",
+    "build:skill": "node scripts/build-skill.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.3",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "ajv": "8.20.0",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

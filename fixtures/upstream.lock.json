@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "reviewedAt": "2026-12-01",
+  "repository": "https://github.com/qybaihe/bla",
+  "npmPackage": "bla-agents",
+  "license": "MIT",
+  "currentRevision": {
+    "gitRef": "refs/heads/main",
+    "gitCommit": "7eb258f3a0148d282d1e4284f612ad54396c49b8",
+    "npmVersion": "3.7.0",
+    "npmIntegrity": "sha512-Hr4HV2z4AAV2OTVCC/YB9sJPXH/5u2ipeA9RvUKxBUYjU8dZ98d+vfVIIBxcr2sdj/F5qpTH3B/kjY2zAnI3+g=="
+  },
+  "historicalRevision": {
+    "gitCommit": "8dcf9858f5c931e26c4d3526b29c8e10a97ec17f",
+    "gitCommitVerified": true,
+    "gitTagPresent": false,
+    "npmVersion": "3.6.0",
+    "npmIntegrity": "sha512-BdujnI2CiLoHhrG3T+2lES1DjCUL//Y3GXCGhoI86EZ0QUQsR/L3l+JH2TXJlmsNoqH9KpI5qTzvarPcynqzOA==",
+    "source": "issue #319 (opened 2026-11-27, closed 2026-11-29)"
+  },
+  "localCheckout": {
+    "path": "D:/mmmm/bla-upstream",
+    "gitCommit": "7eb258f3a0148d282d1e4284f612ad54396c49b8",
+    "npmVersion": "3.7.0",
+    "install": "git clone --depth 1 + npm ci + npm run build"
+  },
+  "execution": {
+    "status": "EXECUTED",
+    "executedAt": "2026-12-01",
+    "authorization": "owner-authorized on explicit operator instruction; no model credentials or paid inference were used",
+    "mode": "protect (Stage-1 CLI shielding); --llm-directives, --weave-decoys, --self-seal, --sidecar-entangle left OFF (defaults)",
+    "command": "node dist/cli.js protect <original> -o <out> --intensity <balanced|bankrupt> --seed <seed> --json",
+    "runs": "12/12 exit 0 — arith/strings/state x seeds bla-blc-verify-1/2 x balanced/bankrupt",
+    "outputs": "fixtures/upstream/bla-3.7.0/seed-{1,2}/<family>-<intensity>.js (91,885–202,255 bytes; originals 1–2 KB)",
+    "provenance": "fixtures/upstream/bla-3.7.0/PROVENANCE.json",
+    "byteDeterminism": "NOT byte-identical across reruns with the same seed; each artifact sha256 is pinned in fixtures/manifests/bla-real.json",
+    "notExecuted": "defend, LLM directives, weave/self-seal/sidecar-entangle (Stage-2), agent-harness benchmarking, token metering"
+  }
+}

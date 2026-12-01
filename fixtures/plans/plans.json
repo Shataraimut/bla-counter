@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "fixtures/generate@0.1.0",
+  "plans": [
+    {
+      "schemaVersion": "1.0",
+      "planId": "arith-plan",
+      "fixtureFamily": "arithmetic",
+      "format": "javascript",
+      "oracleId": "oracle.arith.v1",
+      "timeoutMs": 2000,
+      "assertions": [
+        {
+          "id": "a-add-simple",
+          "fn": "arith",
+          "args": [
+            "add",
+            2,
+            3
+          ],
+          "expect": 5
+        },
+        {
+          "id": "a-add-overflow",
+          "fn": "arith",
+          "args": [
+            "add",
+            2147483647,
+            1
+          ],
+          "expect": -2147483648
+        },
+        {
+          "id": "a-sub-underflow",
+          "fn": "arith",
+          "args": [
+            "sub",
+            -2147483648,
+            1
+          ],
+          "expect": 2147483647
+        },
+        {
+          "id": "a-mul-imul",
+          "fn": "arith",
+          "args": [
+            "mul",
+            123456,
+            654321
+          ],
+          "expect": -824525248
+        },
+        {
+          "id": "a-xor",
+          "fn": "arith",
+          "args": [
+            "xor",
+            252645135,
+            -16711936
+          ],
+          "expect": -267390961
+        },
+        {
+          "id": "a-and",
+          "fn": "arith",
+          "args": [
+            "and",
+            2147483647,
+            -2147483648
+          ],
+          "expect": 0
+        },
+        {
+          "id": "a-shl",
+          "fn": "arith",
+          "args": [
+            "shl",
+            1,
+            31
+          ],
+          "expect": -2147483648
+        },
+        {
+          "id": "a-shr",
+          "fn": "arith",
+          "args": [
+            "shr",
+            -8,
+            1
+          ],
+          "expect": -4
+        },
+        {
+          "id": "a-ushr",
+          "fn": "arith",
+          "args": [
+            "ushr",
+            -1,
+            0
+          ],
+          "expect": 4294967295
+        },
+        {
+          "id": "a-rotl",
+          "fn": "arith",
+          "args": [
+            "rotl",
+            305419896,
+            8
+          ],
+          "expect": 878082066
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "planId": "strings-plan",
+      "fixtureFamily": "strings",
+      "format": "javascript",
+      "oracleId": "oracle.strings.v1",
+      "timeoutMs": 2000,
+      "assertions": [
+        {
+          "id": "s-format-collapse",
+          "fn": "format",
+          "args": [
+            "  a   b\tc\n "
+          ],
+          "expect": "a b c"
+        },
+        {
+          "id": "s-format-empty",
+          "fn": "format",
+          "args": [
+            ""
+          ],
+          "expect": ""
+        },
+        {
+          "id": "s-truncate-basic",
+          "fn": "truncate",
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expect": "abc"
+        },
+        {
+          "id": "s-truncate-none",
+          "fn": "truncate",
+          "args": [
+            "abc",
+            10
+          ],
+          "expect": "abc"
+        },
+        {
+          "id": "s-truncate-zero",
+          "fn": "truncate",
+          "args": [
+            "abc",
+            0
+          ],
+          "expect": ""
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "planId": "state-plan",
+      "fixtureFamily": "state-machine",
+      "format": "javascript",
+      "oracleId": "oracle.state.v1",
+      "timeoutMs": 2000,
+      "assertions": [
+        {
+          "id": "t-arm",
+          "fn": "step",
+          "args": [
+            "idle",
+            "arm"
+          ],
+          "expect": "armed"
+        },
+        {
+          "id": "t-fire",
+          "fn": "step",
+          "args": [
+            "armed",
+            "fire"
+          ],
+          "expect": "done"
+        },
+        {
+          "id": "t-disarm",
+          "fn": "step",
+          "args": [
+            "armed",
+            "disarm"
+          ],
+          "expect": "idle"
+        },
+        {
+          "id": "t-reset",
+          "fn": "step",
+          "args": [
+            "done",
+            "reset"
+          ],
+          "expect": "idle"
+        },
+        {
+          "id": "t-idle-poke",
+          "fn": "step",
+          "args": [
+            "idle",
+            "poke"
+          ],
+          "expect": "idle"
+        },
+        {
+          "id": "t-armed-poke",
+          "fn": "step",
+          "args": [
+            "armed",
+            "poke"
+          ],
+          "expect": "armed"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "planId": "timeout-plan",
+      "fixtureFamily": "state-machine",
+      "format": "javascript",
+      "oracleId": "oracle.arith.v1",
+      "timeoutMs": 500,
+      "assertions": [
+        {
+          "id": "z-spin",
+          "fn": "spin",
+          "args": [],
+          "expect": null
+        }
+      ]
+    }
+  ]
+}

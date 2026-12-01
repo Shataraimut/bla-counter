@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "upstream": {
+    "repository": "https://github.com/qybaihe/bla",
+    "package": "bla-agents",
+    "version": "3.7.0",
+    "commit": "7eb258f3a0148d282d1e4284f612ad54396c49b8",
+    "install": "git clone --depth 1 + npm ci + npm run build"
+  },
+  "execution": {
+    "date": "2026-12-01",
+    "host": "Windows 10.0.26300 x64, Node v24.18.0",
+    "mode": "protect (Stage-1 CLI shielding); no --llm-directives, no agent weave, no credentials",
+    "intensities": [
+      "balanced",
+      "bankrupt"
+    ],
+    "seeds": [
+      "bla-blc-verify-1",
+      "bla-blc-verify-2"
+    ],
+    "byteDeterminism": "not byte-identical across reruns with the same seed; each artifact hash is pinned in fixtures/manifests/bla-real.json"
+  },
+  "artifacts": [
+    {
+      "fixtureId": "bla-real-arith-balanced-s1",
+      "upstreamFile": "work/out/arith-balanced-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/arith.js -o work/out/arith-balanced-bla-blc-verify-1.js --intensity balanced --seed bla-blc-verify-1 --json",
+      "sha256": "91afef3f2cfb90bf00d939f85b8af44556017aa264565f3ca99b74268ee29970",
+      "bytes": 92082
+    },
+    {
+      "fixtureId": "bla-real-arith-bankrupt-s1",
+      "upstreamFile": "work/out/arith-bankrupt-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/arith.js -o work/out/arith-bankrupt-bla-blc-verify-1.js --intensity bankrupt --seed bla-blc-verify-1 --json",
+      "sha256": "86fcf021675ba5da0183eef34ffe6692fea5ebac7f1132193e0797a8b1caafdf",
+      "bytes": 200492
+    },
+    {
+      "fixtureId": "bla-real-arith-balanced-s2",
+      "upstreamFile": "work/out/arith-balanced-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/arith.js -o work/out/arith-balanced-bla-blc-verify-2.js --intensity balanced --seed bla-blc-verify-2 --json",
+      "sha256": "de6b278384c0bc437b76c2b0092a362a77b5595feb7425629ebf2dfd4774159e",
+      "bytes": 93659
+    },
+    {
+      "fixtureId": "bla-real-arith-bankrupt-s2",
+      "upstreamFile": "work/out/arith-bankrupt-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/arith.js -o work/out/arith-bankrupt-bla-blc-verify-2.js --intensity bankrupt --seed bla-blc-verify-2 --json",
+      "sha256": "34f568b2dcdf1b58969f5ecffb5d867c45b6a51179facecc5bb1a4cd81111885",
+      "bytes": 202255
+    },
+    {
+      "fixtureId": "bla-real-strings-balanced-s1",
+      "upstreamFile": "work/out/strings-balanced-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/strings.js -o work/out/strings-balanced-bla-blc-verify-1.js --intensity balanced --seed bla-blc-verify-1 --json",
+      "sha256": "16dce99fe24b9a88dc6a4c713a37481cd68be75bb0a894ff43365afca9947a90",
+      "bytes": 92609
+    },
+    {
+      "fixtureId": "bla-real-strings-bankrupt-s1",
+      "upstreamFile": "work/out/strings-bankrupt-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/strings.js -o work/out/strings-bankrupt-bla-blc-verify-1.js --intensity bankrupt --seed bla-blc-verify-1 --json",
+      "sha256": "a3fc0b996cebb971e2a93cda412aa91d2881909fea5b81820898ae33805d94be",
+      "bytes": 171197
+    },
+    {
+      "fixtureId": "bla-real-strings-balanced-s2",
+      "upstreamFile": "work/out/strings-balanced-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/strings.js -o work/out/strings-balanced-bla-blc-verify-2.js --intensity balanced --seed bla-blc-verify-2 --json",
+      "sha256": "352a5b96014815911b4b7c796f07326163313a197794d20a0416a2e2639d6ad1",
+      "bytes": 93033
+    },
+    {
+      "fixtureId": "bla-real-strings-bankrupt-s2",
+      "upstreamFile": "work/out/strings-bankrupt-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/strings.js -o work/out/strings-bankrupt-bla-blc-verify-2.js --intensity bankrupt --seed bla-blc-verify-2 --json",
+      "sha256": "46e54c6bcd11e0b39d411b45b29f792311df2abcb792faf16f8e1bd958561ece",
+      "bytes": 172046
+    },
+    {
+      "fixtureId": "bla-real-state-balanced-s1",
+      "upstreamFile": "work/out/state-balanced-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/state.js -o work/out/state-balanced-bla-blc-verify-1.js --intensity balanced --seed bla-blc-verify-1 --json",
+      "sha256": "1f26b89f0ff794ffd0baf76fd4937e2ec859e4c54b93aacd0755a81dca3559da",
+      "bytes": 91885
+    },
+    {
+      "fixtureId": "bla-real-state-bankrupt-s1",
+      "upstreamFile": "work/out/state-bankrupt-bla-blc-verify-1.js",
+      "command": "node dist/cli.js protect work/orig/state.js -o work/out/state-bankrupt-bla-blc-verify-1.js --intensity bankrupt --seed bla-blc-verify-1 --json",
+      "sha256": "6f70c8806470cdee0286356e10b3f1e666ac1d6838b36f954d1975b3099e1ea4",
+      "bytes": 176793
+    },
+    {
+      "fixtureId": "bla-real-state-balanced-s2",
+      "upstreamFile": "work/out/state-balanced-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/state.js -o work/out/state-balanced-bla-blc-verify-2.js --intensity balanced --seed bla-blc-verify-2 --json",
+      "sha256": "2dd540e4ba1abb7c4c64808994505cfb8287aab7a1c8d8d05946085a874d9cbd",
+      "bytes": 91992
+    },
+    {
+      "fixtureId": "bla-real-state-bankrupt-s2",
+      "upstreamFile": "work/out/state-bankrupt-bla-blc-verify-2.js",
+      "command": "node dist/cli.js protect work/orig/state.js -o work/out/state-bankrupt-bla-blc-verify-2.js --intensity bankrupt --seed bla-blc-verify-2 --json",
+      "sha256": "f619ccf2669ea378983216f1c7097b214fbf94c7640fc84937a2165eaeb4df46",
+      "bytes": 177556
+    }
+  ]
+}
